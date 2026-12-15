@@ -1,0 +1,62 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ScanPrintApp.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="ScanPrintApp.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="ScanPrintApp"
+        MinWidth="1280">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Window.Styles>
+        <StyleInclude Source="/Styles/DefaultStyles.axaml"/>
+    </Window.Styles>
+
+    <Border Classes="Root">
+        <Grid ColumnDefinitions="500, *">
+
+            <!--right side-->
+            <Border Grid.Column="0" Classes="Page">
+                <Grid RowDefinitions="64, 56, *">
+
+                    <Border Grid.Row="0" Classes="Header">
+                        <TextBlock Classes="Header" Text="{Binding Title}"/>
+                    </Border>
+
+                    <Border Grid.Row="1" Classes="Navigation">
+                        <StackPanel Classes="Navigation">
+                            <Button Classes="Navigation"
+                                    Content="Scan"
+                                    Command="{Binding GoToScanCommand}"/>
+                            <Button Classes="Navigation"
+                                    Content="Print"
+                                    Command="{Binding GoToPrintCommand}"/>
+                            <Button Classes="Navigation"
+                                    Content="About"
+                                    Command="{Binding GoToAboutCommand}"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <Border Grid.Row="2" Classes="InnerPage">
+                        <ContentControl Content="{Binding LeftSideView}"/>
+                    </Border>
+
+                </Grid>
+            </Border>
+
+            <!--left side-->
+            <Border Grid.Column="1" Classes="Page">
+                <ContentControl Content="{Binding RightSideView}"/>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>

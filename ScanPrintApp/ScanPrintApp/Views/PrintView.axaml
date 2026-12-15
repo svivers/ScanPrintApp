@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ScanPrintApp.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ScanPrintApp.Views.PrintView"
+             x:DataType="vm:PrintViewModel">
+
+    <Border Classes="Page">
+        <StackPanel>
+            <Border>
+                <Grid ColumnDefinitions="*, 80">
+                    <TextBox Grid.Column="0"
+                             Classes="TextInput"
+                             HorizontalContentAlignment="Center"
+                             Text="{Binding PrinterIPText}"/>
+                    <TextBox Grid.Column="1"
+                             HorizontalContentAlignment="Center"
+                             Classes="TextInput"
+                             Text="{Binding PrinterPortText}"/>
+                </Grid>
+            </Border>
+            <Border>
+                <Button Classes="StretchButton"
+                        Content="Print"
+                        Command="{Binding PrintCommand}"/>
+            </Border>
+            <Separator/>
+            <Border Classes="InnerPage">
+                <TextBlock Classes="TextMessage"
+                           Text="{Binding UserMessage}"
+                           Margin="20"
+                           MinHeight="80"
+                           TextWrapping="Wrap"/>
+            </Border>
+            <Border Grid.Row="1"
+                    Classes="InnerPage"
+                    Height="290">
+                <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                    <ItemsControl ItemsSource="{Binding PrintQueue}"
+                                  x:Name="Control">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Classes="ScanHistoryItem">
+                                    <Grid ColumnDefinitions="*, *, 80">                                        
+                                        <Border Grid.Column="0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="10"/>
+                                                <TextBlock Classes="TextValue"
+                                                           Text="GTIN:"/>
+                                                <Border Width="5"/>
+                                                <TextBlock Classes="TextValue"
+                                                           Text="{Binding Identifier.GTIN.AsString}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Grid.Column="1">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="10"/>
+                                                <TextBlock Classes="TextValue"
+                                                           Text="Serial:"/>
+                                                <Border Width="5"/>
+                                                <TextBlock Classes="TextValue"
+                                                           Text="{Binding Identifier.Serial.AsString}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Grid.Column="2">
+                                            <Button Classes="TypicalButtonWithVeryLongName"
+                                                    Content="Delete"
+                                                    Command="{Binding #Control.DataContext.RemoveFromQueueCommand}"
+                                                    CommandParameter="{Binding}"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </StackPanel>
+    </Border>
+</UserControl>

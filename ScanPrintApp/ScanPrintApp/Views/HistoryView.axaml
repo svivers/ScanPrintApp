@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ScanPrintApp.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ScanPrintApp.Views.HistoryView"
+             x:DataType="vm:HistoryViewModel">
+
+    <Border>
+        <Grid RowDefinitions="76, *">
+
+            <Border Grid.Row="0" Classes="Header">
+                <TextBlock Classes="Header">History</TextBlock>
+            </Border>
+
+            <Border Grid.Row="1" Classes="InnerPage">
+                <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                    <ItemsControl ItemsSource="{Binding ScannedCodes}"
+                                  x:Name="Control">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Classes="ScanHistoryItem">
+                                    <Grid ColumnDefinitions="*, 80">
+                                        <StackPanel Grid.Column="0"
+                                                    Orientation="Horizontal">
+                                            <Border>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="20"/>
+                                                    <TextBlock Classes="TextValue"
+                                                               Text="GTIN:"/>
+                                                    <Border Width="5"/>
+                                                    <TextBlock Classes="TextValue"
+                                                               Text="{Binding Identifier.GTIN.AsString}"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="20"/>
+                                                    <TextBlock Classes="TextValue"
+                                                               Text="Serial:"/>
+                                                    <Border Width="5"/>
+                                                    <TextBlock Classes="TextValue"
+                                                               Text="{Binding Identifier.Serial.AsString}"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="20"/>
+                                                    <TextBlock Classes="TextValue"
+                                                               Text="Key:"/>
+                                                    <Border Width="5"/>
+                                                    <TextBlock Classes="TextValue"
+                                                               Text="{Binding Tail.KeyAsString}"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <!--
+                                            <Border IsEnabled="{Binding Tail.IsFull}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="20"/>
+                                                    <TextBlock Classes="TextValue"
+                                                    Text="Crypto:"/>
+                                                    <Border Width="5"/>
+                                                    <TextBlock TextWrapping="Wrap"
+                                                    Classes="TextValue"
+                                                    Text="{Binding Tail.ValueAsString}"/>
+                                                </StackPanel>
+                                            </Border>
+                                            -->
+                                        </StackPanel>
+                                        <Border Grid.Column="1">
+                                            <Button Classes="TypicalButtonWithVeryLongName"
+                                                    Content="Queue"
+                                                    Command="{Binding #Control.DataContext.AddToQueueCommand}"
+                                                    CommandParameter="{Binding}"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
